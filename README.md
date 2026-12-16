@@ -60,6 +60,7 @@ npm run dev          # http://localhost:5173，刷新即重新构建
 | `tools/video.mjs` | 逐帧渲染并导出视频（需要 ffmpeg） |
 | `tools/audio.mjs` | 离线渲染声音，供检查 |
 | `tools/sheet.mjs` | 每半秒取一帧拼成总表，检查镜头穿模 |
+| `tools/clash.mjs` | 全片检查车马与人是否重叠、走动的人是否突然消失 |
 | `tools/deploy.sh` | 发布到 GitHub Pages |
 | `tools/shot.mjs` | 截取指定时刻的画面 |
 | `tools/play.mjs` | 实时播放并统计帧率 |

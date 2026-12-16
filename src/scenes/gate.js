@@ -4,7 +4,7 @@ import { rng } from '../engine.js';
 import { B, PAL as P } from '../kit/build.js';
 import { hall, gatehouse, wallSeg, wardWall, rail, steps } from '../kit/arch.js';
 import { trees, mist, banner, petals, birds } from '../kit/props.js';
-import { Crowds, stream, stand, quarter, fillQuarter, wardGate, MEN, SKIRT, BOD, OFF, HUC, pk } from './common.js';
+import { Crowds, clearWay, stream, stand, quarter, fillQuarter, wardGate, MEN, SKIRT, BOD, OFF, HUC, pk } from './common.js';
 export default {
   id: 'gate', name: '明德门', title: '明德门', sub: '京师正南门 · 清晨', near: .5, far: 12000,
   env: { sun: [108, 15], sunC: '#ffd09a', sunI: 4.4, hemiS: '#a9c0e0', hemiG: '#9a8060', hemi: .7, env: .75, top: '#2f6198', mid: '#9dbfd2', hor: '#f3dcb4', glow: '#ffc27a', haze: 1.1, cloud: .55, cloudC: '#fff1dc', cloudLit: .7, fogC: '#d5cdbd', fogD: .00075, fogH: 70, fogS: 20, fogSun: '#ffd9a0', fogA: .7, exp: .9, bloom: .3, ray: .55, sat: 1.1, con: .34 },
@@ -38,7 +38,7 @@ export default {
     stream(cr, r, 60, { axis: 'x', x: -10, x0: 12.5, x1: 17, L: 240 }); stream(cr, r, 70, { axis: 'x', x: -10, x0: 18, x1: 25, L: 260 }); stream(cr, r, 54, { axis: 'x', x: -10, x0: 27, x1: 33.5, L: 260 });
     for (let i = 0; i < 8; i++) { const o = { x: -6, z: 26, ry: -Math.PI / 2, ph: .30 + i * .0145, L: 280, sp: 1.02, md: 1 }; cr.put('camel', { ...o, c1: pk(r, SKIRT), c2: pk(r, ['#b8322a', '#2f6f5e', '#3a5d94', '#c98a2c']) }); if (i % 3 === 0) cr.put('hu', { ...o, z: 27.4, ph: o.ph + .005, c1: pk(r, HUC), c2: '#e9dfc8' }); }
     for (let i = 0; i < 9; i++) cr.put(i % 3 === 1 ? 'oxcart' : i % 2 ? 'rider' : 'riderW', { x: -6, z: i % 3 === 1 ? 21.5 : 19.6 + (i % 2) * 3.4, ry: i % 2 ? Math.PI / 2 : -Math.PI / 2, ph: i / 9 + r() * .05, L: 280, sp: i % 3 === 1 ? 1.0 : 1.7, md: 1, c1: pk(r, [OFF[4], OFF[6], OFF[8], '#e9e1cf']), c2: pk(r, ['#2f7355', '#b8322a', '#3a5d94']) });
-    for (let i = 0; i < 9; i++) { const x = (i % 2 ? 1 : -1) * (21 + r() * 12), z = 11.6 + r() * 1.2, a = r() * 6.28; for (const s of [1, -1]) stand(cr, r, 1, () => ({ x: x + Math.sin(a) * .5 * s, z: z + Math.cos(a) * .5 * s, ry: a + (s > 0 ? Math.PI : 0), md: 9 })); } cr.done(); S.add(birds([[-66, 38, 26, 24, 34, 8, .42], [-120, 46, -260, 70, 40, 9, .5]])); S.add(mist({ w: 1400, d: 2600, y: 3.5, n: 2, gap: 5, a: .28, sc: 1 / 160, z: -700, col: '#f4dfc0' }));
+    for (let i = 0; i < 9; i++) { const x = (i % 2 ? 1 : -1) * (21 + r() * 12), z = 11.6 + r() * 1.2, a = r() * 6.28; for (const s of [1, -1]) stand(cr, r, 1, () => ({ x: x + Math.sin(a) * .5 * s, z: z + Math.cos(a) * .5 * s, ry: a + (s > 0 ? Math.PI : 0), md: 9 })); } clearWay(S, [cr]); cr.done(); S.add(birds([[-66, 38, 26, 24, 34, 8, .42], [-120, 46, -260, 70, 40, 9, .5]])); S.add(mist({ w: 1400, d: 2600, y: 3.5, n: 2, gap: 5, a: .28, sc: 1 / 160, z: -700, col: '#f4dfc0' }));
   },
   shots: [
     { d: 9, p: [[-33, 1.5, 48], [-24, 1.75, 38.5]], l: [[-14, 5.5, 10], [-9, 10.5, 0]], f: [46, 52], sh: 62, ap: .12, fo: 24, e: 'soft' },
