@@ -5,6 +5,7 @@ import { B, PAL as P } from '../kit/build.js';
 import { hall, rail, steps, wardWall } from '../kit/arch.js';
 import { shop, sign, banner } from '../kit/market.js';
 import { rug, trees, stall, drum, goodsOn, bales, barrels, smoke, petals, SILK, R4 } from '../kit/props.js';
+import { Ribbon } from '../kit/people.js';
 import { Crowds, stream, stand, quarter, fillQuarter, MEN, SKIRT, BOD, HUC, OFF, pk } from './common.js';
 const NAMES = [['绢行', 'silk'], ['衣肆', 'silk'], ['张家楼', 'food'], ['寄附铺', 'silver'], ['秤行', 'silver'], ['窦家店', 'spice'], ['柜坊', 'silver'], ['鞦辔行', 'silk'], ['', 'pot'], ['', 'fruit'], ['', 'spice'], ['', 'pot'], ['', 'silk'], ['', 'silver'], ['', 'cake']];
 export default {
@@ -36,16 +37,19 @@ export default {
     for (const s of [1, -1]) stand(cr, r, 110, () => { const t = (r() - .5) * 220; return { x: t, z: s * (4.7 + r() * 1.4), ry: s > 0 ? 0 + (r() - .5) : Math.PI + (r() - .5) }; }, { mix: [.42, .34, .24] }); for (const s of [1, -1]) stand(cr, r, 60, () => ({ x: s * (4.8 + r() * 1.4), z: (r() - .5) * 180, ry: s > 0 ? Math.PI / 2 + (r() - .5) : -Math.PI / 2 + (r() - .5) })); // 店主
     for (const s of [1, -1]) stand(cr, r, 60, () => ({ x: (r() - .5) * 220, y: .33, z: s * (11.7 + r()), ry: s > 0 ? Math.PI : 0 }), { mix: [.6, .2, .2] });
     for (let i = 0; i < 9; i++) { const o = { x: 0, z: 3.3, ry: Math.PI / 2, ph: i * .017 + .42, L: 300, sp: 1, md: 1 }; c2.put('camel', { ...o, fq: 2.6, am: .9, c1: pk(r, SKIRT), c2: pk(r, ['#b8322a', '#2f6f5e', '#3a5d94', '#c98a2c']) }); if (i % 2 === 0) c2.put('hu', { ...o, z: 4.6, ph: o.ph + .006, fq: 4.2, am: .9, c1: pk(r, HUC), c2: '#e9dfc8' }); } for (let i = 0; i < 6; i++) c2.put(i % 2 ? 'rider' : 'riderW', { x: 0, z: -2.2, ry: -Math.PI / 2, ph: i / 6, L: 300, sp: 1.7, md: 1, fq: 4.4, am: .7, c1: pk(r, [OFF[4], OFF[6], '#e9e1cf', OFF[8]]), c2: pk(r, ['#2f7355', '#b8322a']) });
+    const rib = []; S.onUpdate(() => rib.forEach((q) => q.tick(G.uTime.value)));
     // 胡旋：二人，绯袄、绿绫浑裆袴、赤皮靴；乐：笛二、正鼓一、和鼓一、铜钹一
-    for (const s of [1, -1]) cr.put('huxuan', { keep: 1, x: CX + s * 1.0, y: .092, z: CZ, ry: s, c1: '#cf3a2a', c2: '#d8a63c', md: 3, fq: s > 0 ? 5.2 : -5.6, ph: s > 0 ? .1 : .6 }); const mu = [['flute', 0], ['flute', 0], ['waist', 5], ['waist', 5], ['pipa', 0]]; mu.forEach(([t, md], i) => cr.put(t, { keep: 1, x: CX - 3.4 + i * 1.7, y: 0, z: CZ - 4.2, ry: 0, c1: '#c8452f', c2: '#e8c25a', md, fq: 5.2, ph: i * .2 }));
-    for (let i = 0; i < 96; i++) { const a = 2.45 + i / 96 * 4.5, q = 3.9 + (i % 3) * .75 + r() * .2; const x = CX + Math.cos(a) * q, z = CZ + Math.sin(a) * q * .95; if (z < -8.2 || z > 4) continue; stand(cr, r, 1, () => ({ x, z, ry: Math.atan2(CX - x, CZ - z), md: i % 4 === 0 ? 9 : 0, fq: 5.2, am: .5 })); } for (let i = 0; i < 5; i++) cr.put(i % 2 ? 'lady' : 'man', { x: 23.5 + i * 2.2, y: 3.72, z: -9.0, ry: 0, c1: i % 2 ? pk(r, SKIRT) : pk(r, MEN), c2: pk(r, BOD), ph: r() });
-    cr.put('drummer', { x: -22, y: 4.42, z: 33.4, ry: 0, c1: '#b23a2a', c2: '#e8c25a', md: 5, fq: 6.2, ph: 0, s: 1.04 }); for (const s of [1, -1]) cr.put('guard:ji', { x: -22 + s * 4.6, y: 4.3, z: 32.6, ry: Math.PI, c1: '#6b5a3a', c2: '#d8a63c', ph: r() }); cr.done(); c2.done(); S.onUpdate((t, dt, L) => c2.show(L.j !== 2 && L.j !== 3));
+    for (const s of [1, -1]) { const ph = 1 - ((S.def.t0 + 124) / 10) % 1, o = { x: CX + s * 1.2, y: .092, z: CZ, ry: s * .12 }; cr.put('huxuan', { ...o, keep: 1, c1: s > 0 ? '#cf3a2a' : '#c23350', c2: '#d8a63c', md: s > 0 ? 3 : 13, fq: .62832, ph }); rib.push(S.add(new Ribbon({ ...o, clip: s > 0 ? 'huxuan' : 'huxuanB', ph, c: s > 0 ? '#e6b45c' : '#7fc3b4' }))); } const mu = [['flute', 0], ['flute', 0], ['waist', 5], ['waist', 5], ['pipa', 0]]; mu.forEach(([t, md], i) => cr.put(t, { keep: 1, x: CX - 3.4 + i * 1.7, y: 0, z: CZ - 4.2, ry: 0, c1: '#c8452f', c2: '#e8c25a', md, fq: 5.2, ph: i * .2 }));
+    for (let i = 0; i < 96; i++) { const a = 2.45 + i / 96 * 4.5, q = 3.9 + (i % 3) * .75 + r() * .2; const x = CX + Math.cos(a) * q, z = CZ + Math.sin(a) * q * .95; if (z < -8.2 || z > 4) continue; stand(cr, r, 1, () => ({ x, z, ry: Math.atan2(CX - x, CZ - z), md: i % 9 === 0 ? 9 : i % 3 ? 15 : 0, fq: i % 9 && i % 3 ? 12.566 : 5.2, ph: i % 3 ? r() * .12 : r(), am: .5 })); } for (let i = 0; i < 5; i++) cr.put(i % 2 ? 'lady' : 'man', { x: 23.5 + i * 2.2, y: 3.72, z: -9.0, ry: 0, md: i % 2 ? 15 : 9, fq: i % 2 ? 12.566 : 3, c1: i % 2 ? pk(r, SKIRT) : pk(r, MEN), c2: pk(r, BOD), ph: r() });
+    cr.put('drummer', { x: -22, y: 4.42, z: 33.4, ry: 0, c1: '#b23a2a', c2: '#e8c25a', md: 5, fq: 6.2, ph: 0, s: 1.04 }); for (const s of [1, -1]) cr.put('guard:ji', { x: -22 + s * 4.6, y: 4.3, z: 32.6, ry: Math.PI, c1: '#6b5a3a', c2: '#d8a63c', ph: r() }); cr.done(); c2.done(); S.onUpdate((t, dt, L) => c2.show(L.j < 2 || L.j > 5));
   },
   shots: [
     { d: 7, p: [[-17.2, 6.3, 28.0], [-15.75, 6.5, 25.7]], l: [[-21.6, 6.2, 34.6], [-20.6, 5.9, 32.6]], f: [37, 43], sh: 26, ap: .25, e: 'soft' },
     { d: 10, p: [[-74, 2.7, .6], [-36, 2.5, -.4]], l: [[-50, 2.5, 0], [-8, 2.6, .6]], f: [48, 44], sh: 46, sc: .5, e: 'lin' },
     { d: 7, p: [[-36.8, 1.62, -4.4], [-32.0, 1.5, -4.3]], l: [[-35.0, .86, -6.2], [-32.6, .86, -6.3]], f: [38, 36], sh: 12, ap: .4, e: 'soft', aoR: .35 },
-    { d: 10, p: [[31.6, 1.9, 3.2], [27.4, 1.6, 3.9], [23.6, 1.8, 2.6]], l: [[27.2, 1.5, -3.4], [27, 1.25, -3.4], [27, 1.3, -3.4]], f: [42, 37], sh: 20, ap: .22, e: 'soft' },
+    { d: 3.2, p: [[30.6, 1.75, 2.9], [28.9, 1.6, 2.7]], l: [[27.1, 1.3, -3.3], [27, 1.2, -3.3]], f: [42, 40], sh: 18, ap: .2, e: 'lin' },
+    { d: 3.8, p: [[25.2, .8, .35], [28.6, 1.0, .3]], l: [[26.9, 1.2, -3.3], [27.1, 1.25, -3.3]], f: [48, 44], sh: 14, ap: .2, e: 'soft' },
+    { d: 3.0, p: [[24.4, 1.6, 1.4], [25.2, 2.5, 2.8]], l: [[27, 1.15, -3.3], [27, 1.0, -3.3]], f: [44, 44], sh: 18, ap: .16, e: 'soft' },
     { d: 8, p: [[18, 8, 12], [4, 30, 58]], l: [[-10, 4, 0], [-4, 0, -20]], f: [46, 48], sh: 110, sc: .8, e: 'io' },
   ],
   caps: [

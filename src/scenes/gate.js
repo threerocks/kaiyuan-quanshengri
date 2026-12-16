@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { rng } from '../engine.js';
 import { B, PAL as P } from '../kit/build.js';
 import { hall, gatehouse, wallSeg, wardWall, rail, steps } from '../kit/arch.js';
-import { trees, mist, banner, petals } from '../kit/props.js';
+import { trees, mist, banner, petals, birds } from '../kit/props.js';
 import { Crowds, stream, stand, quarter, fillQuarter, wardGate, MEN, SKIRT, BOD, OFF, HUC, pk } from './common.js';
 export default {
   id: 'gate', name: '明德门', title: '明德门', sub: '京师正南门 · 清晨', near: .5, far: 12000,
@@ -29,16 +29,20 @@ export default {
     // 人流：车马走两端门道，行人走次外侧，正中一门不开放
     const cr = new Crowds(S); const gx = g.xs; const mv = { md: 1, fq: 3.4, L: 520 };
     for (const [x, ry0] of [[gx[0], Math.PI], [gx[4], Math.PI]]) for (let i = 0; i < 13; i++) { const ph = i / 13 + r() * .02; const k = i % 13; const o = { x: x + (r() - .5) * 1, z: -60, ry: ry0, ph, sp: 1.15, ...mv }; if (k % 4 === 0) cr.put('oxcart', { ...o, am: .8, fq: 3, c1: pk(r, ['#8a9a7a', '#b8894a', '#7a8fa0']), c2: '#c9b48a' }); else if (k % 4 === 2) cr.put('camel', { ...o, am: .9, fq: 2.6, c1: pk(r, SKIRT), c2: pk(r, ['#b8322a', '#2f6f5e', '#3a5d94']) }); else cr.put(k % 3 ? 'rider' : 'riderW', { ...o, am: .7, c1: pk(r, [OFF[4], OFF[6], OFF[8], OFF[5], '#e9e1cf']), c2: pk(r, ['#2f7355', '#b8322a', '#3a5d94']) }); if (k % 4 === 2) cr.put('hu', { ...o, x: o.x + 1.3, ph: ph + .004, fq: 4.4, c1: pk(r, HUC), c2: '#e9dfc8' }); }
-    stream(cr, r, 80, { x0: gx[1] - 1.9, x1: gx[1] + 1.9, z: -40, L: 420 }); stream(cr, r, 80, { x0: gx[3] - 1.9, x1: gx[3] + 1.9, z: -40, L: 420 });
+    stream(cr, r, 150, { x0: gx[1] - 1.9, x1: gx[1] + 1.9, z: -40, L: 420 }); stream(cr, r, 150, { x0: gx[3] - 1.9, x1: gx[3] + 1.9, z: -40, L: 420 });
     stream(cr, r, 110, { x0: -24, x1: 24, z: 210, L: 340 }); stream(cr, r, 240, { x0: -52, x1: -24, z: -600, L: 1150 }); stream(cr, r, 240, { x0: 24, x1: 52, z: -600, L: 1150 }); stream(cr, r, 70, { x0: -14, x1: 14, z: -620, L: 1080, mix: [.6, .2, .1, .1] });
     for (let i = 0; i < 34; i++) { const s = i % 2 ? 1 : -1, bk = r() < .5; cr.put(i % 5 === 0 ? 'oxcart' : i % 7 === 0 ? 'riderL' : i % 3 ? 'rider' : 'riderW', { x: s * (10 + r() * 12), z: -620, ry: bk ? 0 : Math.PI, ph: r(), L: 1100, sp: i % 5 === 0 ? 1.1 : 1.9 + r(), md: 1, fq: i % 5 === 0 ? 3 : 5, am: .8, c1: i % 7 === 0 ? pk(r, SKIRT) : pk(r, [OFF[3], OFF[4], OFF[5], OFF[6], OFF[7], OFF[8], '#e9e1cf', '#cdb98e']), c2: i % 7 === 0 ? pk(r, BOD) : pk(r, ['#2f7355', '#b8322a', '#3a5d94', '#c98a3a']) }); }
     for (let i = 0; i < 5; i++) for (const s of [1, -1]) cr.put('guard:ji', { x: gx[i] + s * 3.0, z: 10.2, ry: 0, c1: '#b8322a', c2: ['#b8322a', '#efe6d2', '#2b4a6e'][i % 3], ph: r() }); for (let i = -6; i <= 6; i++) cr.put('guard:flag', { x: i * 4.1, y: H + .7, z: 7.0, ry: 0, s: .98, c1: '#8a2c1c', c2: pk(r, ['#d8a63c', '#b8322a', '#2b4a6e']), ph: r() });
     stream(cr, r, 150, { x0: -51, x1: -42.4, z: -190, L: 190, mix: [.46, .36, .1, .08] }); stream(cr, r, 70, { x0: -38.4, x1: -33, z: -190, L: 190 }); for (let i = 0; i < 10; i++) cr.put(['oxcart', 'rider', 'riderL', 'riderW', 'rider'][i % 5], { x: -29 - (i % 2) * 2.6, z: -190, ry: i % 2 ? 0 : Math.PI, ph: i / 10 + r() * .04, L: 200, sp: i % 5 ? 1.5 : 1, md: 1, fq: i % 5 ? 4.4 : 3, am: .7, c1: i % 5 === 2 ? pk(r, SKIRT) : pk(r, [OFF[4], OFF[6], OFF[8], '#e9e1cf']), c2: pk(r, ['#2f7355', '#b8322a', '#3a5d94']) }); stand(cr, r, 60, () => ({ x: -(44 + r() * 8), z: -110 - r() * 130, ry: r() * 6.28 }));
-    stand(cr, r, 40, () => ({ x: (r() < .5 ? -1 : 1) * (19 + r() * 16), z: 14 + r() * 40, ry: r() * 6.28 })); cr.done(); S.add(mist({ w: 1400, d: 2600, y: 3.5, n: 2, gap: 5, a: .28, sc: 1 / 160, z: -700, col: '#f4dfc0' }));
+    // 城门外的横街：行人、骑马的、驼队、牛车都在走
+    stream(cr, r, 60, { axis: 'x', x: -10, x0: 12.5, x1: 17, L: 240 }); stream(cr, r, 70, { axis: 'x', x: -10, x0: 18, x1: 25, L: 260 }); stream(cr, r, 54, { axis: 'x', x: -10, x0: 27, x1: 33.5, L: 260 });
+    for (let i = 0; i < 8; i++) { const o = { x: -6, z: 26, ry: -Math.PI / 2, ph: .30 + i * .0145, L: 280, sp: 1.02, md: 1 }; cr.put('camel', { ...o, c1: pk(r, SKIRT), c2: pk(r, ['#b8322a', '#2f6f5e', '#3a5d94', '#c98a2c']) }); if (i % 3 === 0) cr.put('hu', { ...o, z: 27.4, ph: o.ph + .005, c1: pk(r, HUC), c2: '#e9dfc8' }); }
+    for (let i = 0; i < 9; i++) cr.put(i % 3 === 1 ? 'oxcart' : i % 2 ? 'rider' : 'riderW', { x: -6, z: i % 3 === 1 ? 21.5 : 19.6 + (i % 2) * 3.4, ry: i % 2 ? Math.PI / 2 : -Math.PI / 2, ph: i / 9 + r() * .05, L: 280, sp: i % 3 === 1 ? 1.0 : 1.7, md: 1, c1: pk(r, [OFF[4], OFF[6], OFF[8], '#e9e1cf']), c2: pk(r, ['#2f7355', '#b8322a', '#3a5d94']) });
+    for (let i = 0; i < 9; i++) { const x = (i % 2 ? 1 : -1) * (21 + r() * 12), z = 11.6 + r() * 1.2, a = r() * 6.28; for (const s of [1, -1]) stand(cr, r, 1, () => ({ x: x + Math.sin(a) * .5 * s, z: z + Math.cos(a) * .5 * s, ry: a + (s > 0 ? Math.PI : 0), md: 9 })); } cr.done(); S.add(birds([[-66, 38, 26, 24, 34, 8, .42], [-120, 46, -260, 70, 40, 9, .5]])); S.add(mist({ w: 1400, d: 2600, y: 3.5, n: 2, gap: 5, a: .28, sc: 1 / 160, z: -700, col: '#f4dfc0' }));
   },
   shots: [
-    { d: 9, p: [[-30, 1.9, 62], [-23.5, 2.6, 36]], l: [[-16, 3.2, 20], [-12, 8, 0]], f: [34, 40], sh: 60, ap: .22, fo: 27, e: 'soft' },
-    { d: 8, p: [[24, 5, 58], [12, 13, 50]], l: [[2, 10, 0], [0, 12.5, 0]], f: [44, 42], sh: 62, e: 'io' },
+    { d: 9, p: [[-33, 1.5, 48], [-24, 1.75, 38.5]], l: [[-14, 5.5, 10], [-9, 10.5, 0]], f: [46, 52], sh: 62, ap: .12, fo: 24, e: 'soft' },
+    { d: 8, p: [[27, 2.4, 56], [17, 9, 54], [6, 21, 57]], l: [[4, 9.5, 0], [1, 11, 0], [0, 11.5, -6]], f: [50, 46], sh: 70, e: 'io' },
     { d: 10, p: [[0, 33, 46], [0, 34, 4], [0, 13, -80], [2, 6, -150]], l: [[0, 14, -40], [0, 6, -200], [0, 4, -400], [0, 7, -500]], f: [46, 44], sh: 110, sc: .5, e: 'soft' },
     { d: 9, p: [[-37, 2.3, -104], [-40.5, 2.1, -136]], l: [[-50, 2.6, -170], [-52, 2.7, -205]], f: [42, 40], sh: 46, sc: .5, ap: .2, fo: 22, e: 'lin' },
   ],
