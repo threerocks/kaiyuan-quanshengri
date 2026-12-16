@@ -1,0 +1,13 @@
+import city from './scenes/city.js';
+import gate from './scenes/gate.js';
+import hanyuan from './scenes/hanyuan.js';
+import west from './scenes/west.js';
+import street from './scenes/street.js';
+import canal from './scenes/canal.js';
+import qujiang from './scenes/qujiang.js';
+import qinzheng from './scenes/qinzheng.js';
+import lantern from './scenes/lantern.js';
+import epilogue from './scenes/epilogue.js';
+export const FILM = { title: '开元全盛日' };
+import lab from './scenes/lab.js';
+export const SCENES = __LAB__ ? [lab] : [city, gate, hanyuan, west, street, canal, qujiang, qinzheng, lantern, epilogue];

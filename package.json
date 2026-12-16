@@ -1,0 +1,19 @@
+{
+  "name": "kaiyuan-quanshengri",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "《开元全盛日》：依据史籍与考古报告程序化建模的 3D 短片（Three.js，纯前端）",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "meshoptimizer": "^1.3.0",
+    "playwright": "^1.66.0"
+  }
+}
